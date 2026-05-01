@@ -29,7 +29,14 @@ If you need to automate this as part of a CI/CD pipeline, testing suite, or sche
 
 
 ```sh
-`# Authenticate tabcmd login -s https://your-tableau-server.com -t your-site -u username -p password # Export the specific view to PowerPoint tabcmd export"SalesWorkbook/SalesDashboard" --powerpoint -f "/path/to/output/Sales_Dashboard.pptx"# Logout tabcmd logout`
+# Authenticate
+tabcmd login -s https://your-tableau-server.com -t your-site -u username -p password
+
+# Export the specific view to PowerPoint
+tabcmd export "SalesWorkbook/SalesDashboard" --powerpoint -f "/path/to/output/Sales_Dashboard.pptx"
+
+# Logout
+tabcmd logout
 ```
 
 ### 4. Automated Export (Python / REST API)
@@ -37,5 +44,22 @@ If you need to automate this as part of a CI/CD pipeline, testing suite, or sche
 For deeper backend integration, you can use the Tableau REST API via the official Python library (`tableauserverclient`). This is highly effective if you are orchestrating scheduled report distributions or integrating with other enterprise logic:
 
 ```py
-`import tableauserverclient as TSC # Authenticate tableau_auth = TSC.PersonalAccessTokenAuth('TOKEN_NAME', 'TOKEN_VALUE', 'site_id') server = TSC.Server('https://your-tableau-server.com', use_server_version=True) with server.auth.sign_in(tableau_auth): # Retrieve the specific view you want to export (you'll need the view ID) view_id = 'your-view-luid-here'# Set PowerPoint request options req_option = TSC.PowerPointRequestOptions() # Download the view as a PPTX file server.views.populate_powerpoint(view_id, req_option) withopen('Automated_Report.pptx', 'wb') as f: f.write(server.views.powerpoint)`
+import tableauserverclient as TSC
+
+# Authenticate
+tableau_auth = TSC.PersonalAccessTokenAuth('TOKEN_NAME', 'TOKEN_VALUE', 'site_id')
+server = TSC.Server('https://your-tableau-server.com', use_server_version=True)
+
+with server.auth.sign_in(tableau_auth):
+    # Retrieve the specific view you want to export (you'll need the view ID)
+    view_id = 'your-view-luid-here'
+    
+    # Set PowerPoint request options
+    req_option = TSC.PowerPointRequestOptions()
+    
+    # Download the view as a PPTX file
+    server.views.populate_powerpoint(view_id, req_option)
+    
+    with open('Automated_Report.pptx', 'wb') as f:
+        f.write(server.views.powerpoint)
 ```
