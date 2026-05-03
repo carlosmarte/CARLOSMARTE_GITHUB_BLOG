@@ -1,0 +1,30 @@
+{
+  // ---------------------------------------------------------------------------
+  // GitHub Copilot — Anthropic thinking / reasoning effort (workspace lock-in)
+  // ---------------------------------------------------------------------------
+  // Committed to version control so every contributor inherits the same
+  // reasoning depth when working in this repo. Pulled from the global
+  // VS Code setting via "Copy Setting ID" (gear icon → Copy Setting ID).
+  // ---------------------------------------------------------------------------
+
+  // Force HIGH reasoning effort for Anthropic models in this polyglot monorepo.
+  // Allowed values: "minimal" | "low" | "medium" | "high"
+  "github.copilot.chat.reasoningEffort": "high",
+
+  // Pin the Copilot chat model to a Claude family that supports extended
+  // thinking, so the reasoning-effort setting above is actually honored.
+  "github.copilot.chat.preferredModel": "claude-sonnet-4-6",
+
+  // Advanced model controls — extended thinking budget (tokens) and whether
+  // to surface the thinking trace in chat. Tighten the budget if latency
+  // matters more than depth on this codebase.
+  "github.copilot.advanced": {
+    "thinking.enabled": true,
+    "thinking.budgetTokens": 16000,
+    "thinking.showTrace": false
+  },
+
+  // Optional: same effort knob for inline (Next Edit / completions) flows,
+  // so ghost-text suggestions don't silently downgrade to a cheaper mode.
+  "github.copilot.nextEditSuggestions.reasoningEffort": "high"
+}
